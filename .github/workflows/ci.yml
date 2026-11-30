@@ -19,7 +19,7 @@ jobs:
       contents: read
     with:
       working-directory: server
-      python-version: "3.13"
+      python-version: "3.15"
       install: uv sync --frozen
       test-command: uv run --no-sync pytest -q
       env: |
