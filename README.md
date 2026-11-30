@@ -2,6 +2,14 @@
 
 [![CI](https://github.com/CtrlAltDevelop/secure-letter-signing/actions/workflows/ci.yml/badge.svg)](https://github.com/CtrlAltDevelop/secure-letter-signing/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![Live site](https://img.shields.io/badge/site-live-brightgreen)](https://ctrlaltdevelop.github.io/secure-letter-signing/)
+[![Python](https://img.shields.io/badge/python-%E2%89%A53.13-3776AB?logo=python&logoColor=white)](server/pyproject.toml)
+[![Django](https://img.shields.io/badge/Django-6.1-092E20?logo=django&logoColor=white)](https://www.djangoproject.com)
+[![Flutter](https://img.shields.io/badge/Flutter-Dart%20%5E3.14-02569B?logo=flutter&logoColor=white)](app/pubspec.yaml)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)](docker-compose.yml)
+[![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)](docker-compose.yml)
+[![Docker](https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
+[![last commit](https://img.shields.io/github/last-commit/CtrlAltDevelop/secure-letter-signing)](https://github.com/CtrlAltDevelop/secure-letter-signing/commits)
 
 Self-hosted company workspace built around **signed, confidential letters**: write a letter, send it to the manager,
 approve / request revision / reject, and get a tamper-evident signed reply. Around it: tasks, projects with Gantt,
