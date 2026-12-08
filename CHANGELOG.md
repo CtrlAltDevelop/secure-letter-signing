@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-08
+
+### Changed
+- Server requires Python 3.15 (Docker image `python:3.15-slim`); app requires Dart 3.14 / Flutter 3.50; dependencies upgraded.
+- CI runs only on pull requests to `main` and calls the shared `ci-workflows`.
+- Server and app version numbers now follow the release (were still 1.0.0).
+
+### Documentation
+- README badges: CI (develop), release, live site and stack; Python badge matches `requires-python`.
+- `package.json` declares AGPL-3.0-only.
+
 ## [1.1.0] - 2026-11-25
 
 ### Changed
