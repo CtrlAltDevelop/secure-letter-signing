@@ -1,7 +1,9 @@
 name: ci
 
-# Runs for pull requests into main, or by hand (workflow_dispatch).
+# Tests for server, offline JS and the Flutter app. Same checks as `make test`.
 on:
+  push:
+    branches: [develop]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -10,30 +12,52 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   server:
     name: Server
-    uses: CtrlAltDevelop/ci-workflows/.github/workflows/python-test.yml@v1.2.0
-    permissions:
-      contents: read
-    with:
-      working-directory: server
-      python-version: "3.15"
-      install: uv sync --frozen
-      test-command: uv run --no-sync pytest -q
-      env: |
-        DJANGO_DEBUG=1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: server
+    env:
+      DJANGO_DEBUG: "1"  # SQLite and in-memory cache/channels; no REDIS_URL, so no Redis needed
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.15"
+      - run: uv sync --frozen
+      - run: uv run --no-sync pytest -q
 
-  # No shared Node workflow exists: this is the only caller, so it stays inline.
   js:
     name: JS
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
       - run: npm test
+
+  app:
+    name: Flutter
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.x
+          cache: true
+      - run: make app-assets
+      - run: flutter pub get
+        working-directory: app
+      - run: flutter test
+        working-directory: app
