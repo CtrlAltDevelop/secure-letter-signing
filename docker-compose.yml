@@ -2,14 +2,14 @@
 # Brand files are mounted read-only; secrets come from brands/<brand>/.env (git-ignored).
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_DB: letters
       POSTGRES_USER: letters
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in brands/<brand>/.env}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD in brands/<brand>/.env}
     volumes:
-      - dbdata:/var/lib/postgresql/data
+      - dbdata:/var/lib/postgresql
       - ./scripts/db:/docker-entrypoint-initdb.d:ro  # creates the non-owner role `letters_app` (first start only)
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U letters"]
@@ -17,7 +17,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
 
   # Online meetings (optional): set LIVEKIT_API_KEY/LIVEKIT_API_SECRET and LIVEKIT_PUBLIC_URL (wss://host:7880 or the
   # TLS proxy URL) in brands/<brand>/.env. Open 7880/tcp, 7881/tcp and 50000-50100/udp on the host firewall.
@@ -76,7 +76,7 @@ services:
   # TLS proxy (optional): `docker compose --profile proxy up`; set DJANGO_HTTPS=1 and NUM_PROXIES=1 in brands/<brand>/.env.
   # Needs ${TLS_CERT_DIR}/fullchain.pem and privkey.pem (see docs/security.md for a self-signed command).
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.31-alpine
     profiles: ["proxy"]
     depends_on: [server]
     ports:
