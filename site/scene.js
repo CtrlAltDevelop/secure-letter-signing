@@ -95,11 +95,11 @@ if (renderer) {
 
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }).observe(canvas);
-  const clock = new THREE.Clock();
+  const timer = new THREE.Timer();
   function frame() {
     requestAnimationFrame(frame);
     if (!visible) return;
-    const t = reduce ? 0 : clock.getElapsedTime(), sy = Math.min(scrollY / innerHeight, 1);
+    const t = reduce ? 0 : timer.update().getElapsed(), sy = Math.min(scrollY / innerHeight, 1);
     hero.rotation.y = Math.sin(t * 0.5) * 0.35 + mouse.x * 0.6 + sy * 1.2;
     hero.rotation.x = -mouse.y * 0.4 + sy * 0.3;
     sheet.position.y = Math.sin(t * 0.9) * 0.12;
