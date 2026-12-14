@@ -1,5 +1,7 @@
 # Secure Letter Signing
 
+**▶ [Live site](https://ctrlaltdevelop.github.io/secure-letter-signing/)** — the landing page.
+
 [![CI](https://github.com/CtrlAltDevelop/secure-letter-signing/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/CtrlAltDevelop/secure-letter-signing/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/CtrlAltDevelop/secure-letter-signing)](https://github.com/CtrlAltDevelop/secure-letter-signing/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
