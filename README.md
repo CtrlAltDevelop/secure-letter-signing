@@ -1,11 +1,11 @@
 # Secure Letter Signing
 
-**▶ [Live site](https://ctrlaltdevelop.github.io/secure-letter-signing/)** — the landing page.
+**▶ [Live site](https://ctrlaltdev.me/secure-letter-signing/)** — the landing page.
 
 [![CI](https://github.com/CtrlAltDevelop/secure-letter-signing/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/CtrlAltDevelop/secure-letter-signing/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/CtrlAltDevelop/secure-letter-signing)](https://github.com/CtrlAltDevelop/secure-letter-signing/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-[![Live site](https://img.shields.io/badge/site-live-brightgreen)](https://ctrlaltdevelop.github.io/secure-letter-signing/)
+[![Live site](https://img.shields.io/badge/site-live-brightgreen)](https://ctrlaltdev.me/secure-letter-signing/)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.12-3776AB?logo=python&logoColor=white)](server/pyproject.toml)
 [![Django](https://img.shields.io/badge/Django-6.1-092E20?logo=django&logoColor=white)](https://www.djangoproject.com)
 [![Flutter](https://img.shields.io/badge/Flutter-Dart%20%5E3.14-02569B?logo=flutter&logoColor=white)](app/pubspec.yaml)
